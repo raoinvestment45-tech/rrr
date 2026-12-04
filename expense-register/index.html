@@ -69,12 +69,12 @@ h2 { font-family: var(--font-display); font-size: 19px; font-weight: 700; letter
 .hero .chipz { width: 36px; height: 27px; border-radius: 7px; background: linear-gradient(135deg, #f6e7b0, #c9a64a); box-shadow: inset 0 0 0 1px rgba(0,0,0,.15); }
 .hero .label { color: var(--on-forest); opacity: .7; font-weight: 600; font-size: 12.5px; }
 .total { font-family: var(--font-display); font-variant-numeric: tabular-nums; font-size: clamp(34px, 10vw, 44px); font-weight: 800; letter-spacing: -.035em; line-height: 1.05; color: var(--on-forest); }
-.total.neg { color: #8a0f2a; }
+.total.neg { color: var(--neg-on-card, #8a0f2a); }
 .hero .stats { display: flex; justify-content: space-between; gap: 6px; flex-wrap: nowrap; }
 .hero .stats div { display: grid; gap: 0; padding: 0; background: none; }
 .hero .stats .label { font-size: 10.5px; text-transform: uppercase; letter-spacing: .06em; opacity: .65; }
 .hero .stats .v { font-family: var(--font-num); font-size: 13px; font-weight: 700; color: var(--on-forest); }
-.hero .stats .v.neg { color: #8a0f2a; }
+.hero .stats .v.neg { color: var(--neg-on-card, #8a0f2a); }
 .wdots { display: flex; gap: 6px; justify-content: center; }
 .wdots button { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 4px; background: var(--line); transition: width .2s, background .2s; }
 .wdots button[aria-pressed="true"] { width: 22px; background: var(--forest); }
@@ -216,7 +216,7 @@ table.bal { width: 100%; border-collapse: collapse; font-size: 14px; }
 .openform { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; padding: 14px; border-radius: 18px; background: var(--surface); }
 .openform .hint { flex-basis: 100%; }
 .openform .field { width: 150px; flex: 1 1 130px; }
-.pill { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: color-mix(in srgb, var(--lime) 55%, var(--surface)); color: var(--on-lime); margin-inline: 6px; vertical-align: 1px; }
+.pill { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--soft); color: var(--ink); box-shadow: inset 0 0 0 1px var(--forest); margin-inline: 6px; vertical-align: 1px; }
 .entry .d span .pill { margin-left: 0; }
 .rolenote { margin: 0; padding: 12px 16px; border-radius: 16px; background: color-mix(in srgb, var(--lime) 30%, var(--surface)); color: var(--ink); font-size: 14px; font-weight: 500; }
 .addchip { border-style: dashed; color: var(--muted); }
@@ -479,7 +479,7 @@ table.bal { width: 100%; border-collapse: collapse; font-size: 14px; }
     <p class="hint" id="hiddenCount"></p>
   </div>
   <div class="db-sec">
-    <div class="db-row"><span class="label">Colours for</span><div class="seg" id="themePick"><button type="button" data-theme="light">Light mode</button><button type="button" data-theme="dark">Dark mode</button></div></div>
+    <span class="label">Colours</span>
     <div class="chips" id="presets"></div>
     <div class="swatches" id="colorGrid"></div>
   </div>
@@ -1625,20 +1625,21 @@ table.bal { width: 100%; border-collapse: collapse; font-size: 14px; }
     const n = parseInt(hexc.slice(1), 16), ch = [n >> 16, (n >> 8) & 255, n & 255].map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
     return 0.2126 * ch[0] + 0.7152 * ch[1] + 0.0722 * ch[2];
   }
+  const savedPalette = (d) => (Object.keys(d.colors.dark).length ? d.colors.dark : d.colors.light);
   function themeVars(theme, over) {
     const c = { ...BASE[theme], ...over };
+    // keep text readable whatever panel colour is picked
+    if (!over["--ink"] && lum(c["--panel"]) > 0.4) { c["--ink"] = "#121318"; if (!over["--muted"]) c["--muted"] = "#4b5163"; }
     const onLime = lum(c["--lime"]) > 0.4 ? (lum(c["--forest"]) < 0.2 ? c["--forest"] : "#111111") : "#ffffff";
     const onForest = lum(c["--forest"]) > 0.45 ? "#111111" : "#ffffff";
-    const v = { ...c, "--on-lime": onLime, "--on-forest": onForest, "--lime-hover": `color-mix(in srgb, ${c["--lime"]} 86%, #000)` };
+    const v = { ...c, "--on-lime": onLime, "--on-forest": onForest, "--neg-on-card": onForest === "#ffffff" ? "#ffb3c1" : "#8a0f2a", "--lime-hover": `color-mix(in srgb, ${c["--lime"]} 86%, #000)` };
     if (Object.keys(over).length) Object.assign(v, { "--line": `color-mix(in srgb, ${c["--ink"]} 13%, ${c["--bg"]})`, "--soft": `color-mix(in srgb, ${c["--ink"]} 8%, ${c["--panel"]})` });
     if (theme === "dark") v["color-scheme"] = "dark";
     return Object.entries(v).map(([k, x]) => `${k}: ${x};`).join(" ");
   }
   function applyDesign() {
     const d = cur();
-    let css = `:root { ${themeVars("light", d.colors.light)} --r: ${d.radius}px; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { ${themeVars("dark", d.colors.dark)} } }
-:root[data-theme="dark"] { ${themeVars("dark", d.colors.dark)} }
+    let css = `:root { ${themeVars("dark", savedPalette(d))} --r: ${d.radius}px; }
 .wrap { zoom: ${d.scale / 100}; max-width: ${d.width}px; gap: ${d.gap}px; }
 .total { font-size: calc(clamp(44px, 12vw, 66px) * ${d.num / 100}); }
 #amount { font-size: calc(42px * ${d.num / 100}); }
@@ -1668,7 +1669,8 @@ table.bal { width: 100%; border-collapse: collapse; font-size: 14px; }
     state.draft = cleanDesign(state.savedDraft || state.design);
     state.draft.locked = false;
     state.designing = true; state.sel = null;
-    state.editTheme = matchMedia("(prefers-color-scheme: dark)").matches && document.documentElement.dataset.theme !== "light" ? "dark" : "light";
+    state.editTheme = "dark";
+    const pal0 = savedPalette(state.draft); state.draft.colors = { light: { ...pal0 }, dark: { ...pal0 } };
     state.hostTheme = document.documentElement.getAttribute("data-theme");
     document.documentElement.classList.add("designing");
     applyDesign(); renderAll();
@@ -1698,13 +1700,12 @@ table.bal { width: 100%; border-collapse: collapse; font-size: 14px; }
     $("selDel").classList.toggle("danger", !hid);
     const nHidden = Object.keys(d.hidden).length + d.hiddenCats.length;
     $("hiddenCount").textContent = nHidden ? `${nHidden} deleted item${nHidden > 1 ? "s" : ""} shown faded. Tap one and choose Bring back.` : "";
-    document.querySelectorAll("#themePick button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.theme === state.editTheme)));
     const grid = $("colorGrid");
     if (!grid.children.length) {
       TOKENS.forEach(([k, label]) => {
         const lab = el("label", "swatch");
         const inp = el("input"); inp.type = "color"; inp.dataset.token = k; inp.id = "tok" + k;
-        inp.oninput = () => { state.draft.colors[state.editTheme][k] = inp.value; touchDraft(); };
+        inp.oninput = () => { state.draft.colors.dark[k] = inp.value; state.draft.colors.light[k] = inp.value; touchDraft(); };
         lab.append(inp, el("span", null, label)); grid.append(lab);
       });
       PRESETS.forEach(([name, l, dk]) => {
@@ -1722,7 +1723,7 @@ table.bal { width: 100%; border-collapse: collapse; font-size: 14px; }
         row.append(el("span", null, label), inp, out); $("sliders").append(row);
       });
     }
-    const pal = { ...BASE[state.editTheme], ...d.colors[state.editTheme] };
+    const pal = { ...BASE.dark, ...savedPalette(d) };
     TOKENS.forEach(([k]) => { const i = document.getElementById("tok" + k); if (i && document.activeElement !== i) i.value = pal[k]; });
     SLIDERS.forEach(([k, , , , , unit]) => { const i = $("sl-" + k); if (document.activeElement !== i) i.value = d[k]; $("slv-" + k).textContent = d[k] + unit; });
   }
@@ -1805,7 +1806,7 @@ table.bal { width: 100%; border-collapse: collapse; font-size: 14px; }
   $("selDown").onclick = () => bump(-10);
   $("selUp").onclick = () => bump(10);
   $("selReset").onclick = () => { if (state.sel) { delete state.draft.sizes[state.sel]; touchDraft(); } };
-  document.querySelectorAll("#themePick button").forEach((b) => { b.onclick = () => { state.editTheme = b.dataset.theme; document.documentElement.setAttribute("data-theme", b.dataset.theme); renderDesignControls(); }; });
+
 
   // ---------- backup: Excel download and live Google Sheet ----------
   const XLSX_URL = "https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js";
