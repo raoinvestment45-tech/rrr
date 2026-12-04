@@ -1,0 +1,212 @@
+<title>Register Design Options</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&family=Rozha+One&family=Mukta:wght@400;600;700&family=Sora:wght@400;600;800&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: three phone mock-ups of the same sample data, one per design direction, with a short note under each. */
+:root {
+  --page: #f4f3ef; --ink: #1c1b19; --muted: #6b6861; --frame: #1c1b19;
+  --font: "Mukta", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --page: #141412; --ink: #ecebe6; --muted: #a29f97; --frame: #3a3833; color-scheme: dark; } }
+:root[data-theme="dark"] { --page: #141412; --ink: #ecebe6; --muted: #a29f97; --frame: #3a3833; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { background: var(--page); color: var(--ink); font-family: var(--font); margin: 0;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 28px 56px; }
+.intro { max-width: 760px; margin: 0 auto 28px; display: grid; gap: 6px; }
+.intro h1 { margin: 0; font-size: clamp(26px, 5vw, 36px); line-height: 1.1; text-wrap: balance; }
+.intro p { margin: 0; color: var(--muted); font-size: 16px; }
+.options { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px 24px; max-width: 1180px; margin: 0 auto; }
+.option { display: grid; gap: 14px; align-content: start; justify-items: center; min-width: 0; }
+.tag { font-weight: 700; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.option h2 { margin: 0; font-size: 22px; text-align: center; }
+.note { margin: 0; color: var(--muted); font-size: 15px; text-align: center; max-width: 34ch; }
+.phone { width: 100%; max-width: 340px; border-radius: 38px; padding: 10px; background: var(--frame); box-shadow: 0 20px 50px rgba(0,0,0,.18); }
+.screen { border-radius: 30px; overflow: hidden; min-height: 640px; }
+.num { font-variant-numeric: tabular-nums; }
+
+/* ---------- A: Gullak (piggy bank) ---------- */
+.a { background: #fff6ec; color: #2b2116; font-family: "Nunito", sans-serif; padding: 18px 16px 20px; display: grid; gap: 14px; }
+.a .top { display: flex; justify-content: space-between; align-items: center; }
+.a .hi { font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 19px; }
+.a .month { background: #ffe1c2; border-radius: 999px; padding: 4px 12px; font-weight: 800; font-size: 12.5px; }
+.a .jar { position: relative; background: #ff7b54; color: #fff; border-radius: 28px 28px 34px 34px; padding: 18px 18px 16px; overflow: hidden; }
+.a .jar::before { content: ""; position: absolute; left: 50%; top: -6px; width: 56px; height: 10px; border-radius: 0 0 8px 8px; background: #2b2116; transform: translateX(-50%); }
+.a .fill { position: absolute; inset: auto 0 0 0; height: 62%; background: #ffb347; border-radius: 40% 40% 0 0 / 14px 14px 0 0; }
+.a .jar > *:not(.fill) { position: relative; }
+.a .jar .l { font-weight: 800; font-size: 12.5px; opacity: .9; }
+.a .jar .big { font-family: "Fredoka", sans-serif; font-weight: 700; font-size: 42px; line-height: 1.05; }
+.a .jar .sub { font-size: 12.5px; font-weight: 700; opacity: .95; }
+.a .coins { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.a .coin { background: #fff; border-radius: 18px; padding: 10px; text-align: center; box-shadow: 0 3px 0 #f1d9bf; }
+.a .coin b { display: block; font-family: "Fredoka", sans-serif; font-size: 16px; }
+.a .coin span { font-size: 11px; font-weight: 800; color: #8a7560; }
+.a .quick { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.a .q { display: grid; justify-items: center; gap: 4px; font-size: 11px; font-weight: 800; }
+.a .q i { width: 48px; height: 48px; border-radius: 16px; display: grid; place-items: center; font-style: normal; font-size: 22px; }
+.a .h { font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 16px; }
+.a .row { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: center; background: #fff; border-radius: 18px; padding: 9px 12px; }
+.a .row i { width: 36px; height: 36px; border-radius: 12px; display: grid; place-items: center; font-style: normal; font-size: 18px; }
+.a .row b { font-size: 14px; } .a .row small { display: block; color: #8a7560; font-weight: 700; font-size: 11.5px; }
+.a .row .amt { font-family: "Fredoka", sans-serif; font-weight: 600; }
+.a .plus { color: #1d9a6c; }
+.a .fam { display: flex; gap: 10px; }
+.a .av { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; font-family: "Fredoka", sans-serif; font-weight: 700; border: 3px solid #fff; box-shadow: 0 2px 0 #f1d9bf; }
+
+/* ---------- B: Bahi-khata (red ledger book) ---------- */
+.b { background: #f7ecd6; color: #2a1712; font-family: "Mukta", sans-serif; display: grid; }
+.b .cover { background: #9b1c1c; color: #fbe8c8; padding: 18px 18px 22px; position: relative; }
+.b .cover::after { content: ""; position: absolute; left: 0; right: 0; bottom: -8px; height: 16px; background: radial-gradient(circle at 8px 0, #9b1c1c 8px, transparent 9px) 0 0 / 16px 16px repeat-x; }
+.b .title { display: flex; justify-content: space-between; align-items: baseline; }
+.b .title b { font-family: "Rozha One", serif; font-size: 22px; font-weight: 400; color: #ffc94a; }
+.b .title span { font-size: 12.5px; font-weight: 600; opacity: .85; }
+.b .shubh { text-align: center; font-family: "Rozha One", serif; font-size: 13px; color: #ffc94a; letter-spacing: .08em; margin: 6px 0 2px; }
+.b .big { font-family: "Rozha One", serif; font-size: 44px; line-height: 1.05; text-align: center; color: #fff4dc; }
+.b .lbl { text-align: center; font-size: 12.5px; opacity: .85; }
+.b .page { padding: 20px 14px 18px; display: grid; gap: 12px;
+  background-image: repeating-linear-gradient(#f7ecd6 0 27px, #e4cfa8 27px 28px); }
+.b .cols { display: grid; grid-template-columns: repeat(3, 1fr); border: 1.5px solid #9b1c1c; border-radius: 6px; background: #fffaf0; }
+.b .cols div { padding: 7px 6px; text-align: center; border-left: 1.5px solid #9b1c1c; }
+.b .cols div:first-child { border-left: 0; }
+.b .cols span { display: block; font-size: 11px; font-weight: 700; color: #9b1c1c; text-transform: uppercase; letter-spacing: .05em; }
+.b .cols b { font-size: 16px; }
+.b .tabs { display: flex; gap: 6px; }
+.b .tabs span { flex: 1; text-align: center; padding: 7px 0; border-radius: 6px 6px 0 0; font-weight: 700; font-size: 13px; background: #ecdcb8; }
+.b .tabs .on { background: #9b1c1c; color: #fbe8c8; }
+.b .ledger { background: #fffaf0; border: 1.5px solid #9b1c1c; border-radius: 6px; overflow: hidden; }
+.b .lh { display: grid; grid-template-columns: 1fr auto auto; gap: 8px; padding: 5px 10px; background: #9b1c1c; color: #fbe8c8; font-size: 11.5px; font-weight: 700; }
+.b .le { display: grid; grid-template-columns: 1fr 56px 56px; gap: 8px; padding: 6px 10px; border-top: 1px dashed #d8bf8f; font-size: 14px; align-items: center; }
+.b .le small { display: block; color: #7d6247; font-size: 11.5px; }
+.b .le .jama { color: #166534; font-weight: 700; text-align: right; } .b .le .naam { color: #9b1c1c; font-weight: 700; text-align: right; }
+.b .marigold { display: flex; gap: 8px; justify-content: center; }
+.b .marigold span { background: #ffc94a; border: 1.5px solid #9b1c1c; border-radius: 999px; padding: 3px 12px; font-weight: 700; font-size: 13px; }
+
+/* ---------- C: Family card wallet ---------- */
+.c { background: #0e0f13; color: #eef0f6; font-family: "Sora", sans-serif; padding: 18px 16px 20px; display: grid; gap: 14px; }
+.c .top { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: #9aa0b4; }
+.c .top b { color: #eef0f6; font-size: 17px; }
+.c .stack { position: relative; height: 210px; }
+.c .card { position: absolute; left: 0; right: 0; border-radius: 22px; padding: 16px 18px; color: #0e0f13; box-shadow: 0 10px 30px rgba(0,0,0,.45); }
+.c .card.k3 { top: 0; transform: scale(.88); background: #7ee0c3; opacity: .8; }
+.c .card.k2 { top: 14px; transform: scale(.94); background: #ffd166; }
+.c .card.k1 { top: 30px; background: #ff8fab; height: 176px; display: grid; align-content: space-between; }
+.c .card .who { display: flex; justify-content: space-between; font-weight: 600; font-size: 13px; }
+.c .card .chipz { width: 34px; height: 26px; border-radius: 6px; background: linear-gradient(135deg, #f6e7b0, #c9a64a); }
+.c .card .big { font-weight: 800; font-size: 36px; letter-spacing: -.03em; }
+.c .card .meta { display: flex; justify-content: space-between; font-family: "JetBrains Mono", monospace; font-size: 11.5px; font-weight: 700; }
+.c .dots { display: flex; gap: 6px; justify-content: center; }
+.c .dots span { width: 7px; height: 7px; border-radius: 50%; background: #3a3e4c; } .c .dots .on { background: #ff8fab; width: 20px; border-radius: 4px; }
+.c .rings { display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: center; background: #181a21; border-radius: 20px; padding: 14px; }
+.c .ring { width: 86px; height: 86px; border-radius: 50%; background: conic-gradient(#ff8fab 0 38%, #ffd166 0 64%, #7ee0c3 0 82%, #8ab4ff 0 100%); display: grid; place-items: center; }
+.c .ring div { width: 60px; height: 60px; border-radius: 50%; background: #181a21; display: grid; place-items: center; font-family: "JetBrains Mono", monospace; font-size: 11px; color: #9aa0b4; text-align: center; line-height: 1.2; }
+.c .legend { display: grid; gap: 5px; font-size: 12.5px; }
+.c .legend span { display: flex; justify-content: space-between; gap: 6px; }
+.c .legend i { display: inline-block; width: 9px; height: 9px; border-radius: 3px; margin-right: 6px; }
+.c .mono { font-family: "JetBrains Mono", monospace; }
+.c .row { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: center; padding: 8px 2px; border-bottom: 1px solid #23262f; font-size: 14px; }
+.c .row i { width: 34px; height: 34px; border-radius: 10px; background: #23262f; display: grid; place-items: center; font-style: normal; }
+.c .row small { display: block; color: #9aa0b4; font-size: 11.5px; }
+.c .add { background: #eef0f6; color: #0e0f13; border-radius: 16px; text-align: center; padding: 13px; font-weight: 800; }
+</style>
+
+<div class="intro">
+  <h1>Three new looks for your family register</h1>
+  <p>Same app, same features, same sample family. Pick the one you like and I'll apply it. Nothing in your real app changes until you say so.</p>
+</div>
+
+<div class="options">
+  <!-- A -->
+  <section class="option">
+    <span class="tag">Option A</span>
+    <h2>Gullak</h2>
+    <div class="phone"><div class="screen a">
+      <div class="top"><span class="hi">Namaste, Raj 👋</span><span class="month">Dec 2026</span></div>
+      <div class="jar">
+        <div class="fill"></div>
+        <div class="l">Money in the gullak</div>
+        <div class="big num">₹46,300</div>
+        <div class="sub">62% of this month's money still here</div>
+      </div>
+      <div class="coins">
+        <div class="coin"><b class="num">₹47,500</b><span>Brought in</span></div>
+        <div class="coin"><b class="num plus">+₹300</b><span>Income</span></div>
+        <div class="coin"><b class="num">₹1,500</b><span>Spent</span></div>
+      </div>
+      <div class="quick">
+        <div class="q"><i style="background:#ffe1c2">🛒</i>Kirana</div>
+        <div class="q"><i style="background:#d8f3e6">🍃</i>Paan</div>
+        <div class="q"><i style="background:#dbe8ff">⛽</i>Petrol</div>
+        <div class="q"><i style="background:#ffd9e4">＋</i>More</div>
+      </div>
+      <div class="h">Today</div>
+      <div class="row"><i style="background:#ffe1c2">🛒</i><div><b>Kirana</b><small>Raj</small></div><span class="amt num">₹1,200</span></div>
+      <div class="row"><i style="background:#d8f3e6">🍃</i><div><b>Paan</b><small>Dhruv</small></div><span class="amt num">₹40</span></div>
+      <div class="row"><i style="background:#e6f7ff">↩️</i><div><b>Refund</b><small>Dhruv</small></div><span class="amt num plus">+₹300</span></div>
+      <div class="fam"><span class="av" style="background:#ffb347">R</span><span class="av" style="background:#7dd3c0">D</span><span class="av" style="background:#ff9ec4">J</span></div>
+    </div></div>
+    <p class="note">Warm and friendly. Your balance is a piggy bank that fills and empties, with one-tap buttons for everyday spends.</p>
+  </section>
+
+  <!-- B -->
+  <section class="option">
+    <span class="tag">Option B</span>
+    <h2>Bahi-khata</h2>
+    <div class="phone"><div class="screen b">
+      <div class="cover">
+        <div class="title"><b>Sharma Parivar</b><span>December 2026</span></div>
+        <div class="shubh">॥ शुभ लाभ ॥</div>
+        <div class="big num">₹46,300</div>
+        <div class="lbl">Balance in the khata</div>
+      </div>
+      <div class="page">
+        <div class="cols">
+          <div><span>B/F</span><b class="num">47,500</b></div>
+          <div><span>Jama</span><b class="num" style="color:#166534">300</b></div>
+          <div><span>Naam</span><b class="num" style="color:#9b1c1c">1,500</b></div>
+        </div>
+        <div class="tabs"><span class="on">Kharcha</span><span>Aamdani</span><span>Lena-dena</span></div>
+        <div class="ledger">
+          <div class="lh"><span>4 Dec · Thursday</span><span>Jama</span><span>Naam</span></div>
+          <div class="le"><div>🛒 Kirana<small>Raj</small></div><span></span><span class="naam num">1,200</span></div>
+          <div class="le"><div>🍃 Paan<small>Dhruv</small></div><span></span><span class="naam num">40</span></div>
+          <div class="le"><div>↩️ Refund<small>Dhruv</small></div><span class="jama num">300</span><span></span></div>
+          <div class="le"><div>⛽ Petrol<small>Juhi</small></div><span></span><span class="naam num">260</span></div>
+        </div>
+        <div class="marigold"><span>Raj</span><span>Dhruv</span><span>Juhi</span></div>
+      </div>
+    </div></div>
+    <p class="note">Inspired by the red ledger books used in Indian homes and shops. Money in (jama) and money out (naam) in two ruled columns.</p>
+  </section>
+
+  <!-- C -->
+  <section class="option">
+    <span class="tag">Option C</span>
+    <h2>Family wallet</h2>
+    <div class="phone"><div class="screen c">
+      <div class="top"><b>Wallet</b><span>Dec 2026</span></div>
+      <div class="stack">
+        <div class="card k3"></div>
+        <div class="card k2"></div>
+        <div class="card k1">
+          <div class="who"><span>Family · all cards</span><span class="chipz"></span></div>
+          <div class="big num">₹46,300</div>
+          <div class="meta"><span>B/F 47,500</span><span>+300</span><span>−1,500</span></div>
+        </div>
+      </div>
+      <div class="dots"><span class="on"></span><span></span><span></span><span></span></div>
+      <div class="rings">
+        <div class="ring"><div>spent<br>₹1,500</div></div>
+        <div class="legend">
+          <span><span><i style="background:#ff8fab"></i>Kirana</span><b class="mono">1,200</b></span>
+          <span><span><i style="background:#ffd166"></i>Petrol</span><b class="mono">260</b></span>
+          <span><span><i style="background:#7ee0c3"></i>Paan</span><b class="mono">40</b></span>
+        </div>
+      </div>
+      <div class="row"><i>🛒</i><div>Kirana<small>Raj · today</small></div><b class="mono">−1,200</b></div>
+      <div class="row"><i>↩️</i><div>Refund<small>Dhruv · today</small></div><b class="mono" style="color:#7ee0c3">+300</b></div>
+      <div class="add">＋ Add expense</div>
+    </div></div>
+    <p class="note">Sleek and modern, in dark mode. Each person gets their own card. Swipe to see Raj, Dhruv or Juhi, with a ring chart of spending.</p>
+  </section>
+</div>
